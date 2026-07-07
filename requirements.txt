@@ -1,0 +1,9 @@
+ipykernel
+pandas
+pymongo
+pybads
+tqdm
+pyvbmc
+seaborn
+pingouin
+statsmodels

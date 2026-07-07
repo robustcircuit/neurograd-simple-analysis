@@ -1,0 +1,102 @@
+---
+title: "Neurograd summer school - Practical II"
+author: "Romain Ligneul"
+format: 
+  revealjs:
+    multiplex: false
+    embed-resources: true
+    theme: [simple]
+    width: 1600
+    height: 800
+---
+
+## Create your Github repository
+
+Just do it :)
+
+Then, link your terminal to Github by typing
+
+`gh auth login`
+
+You'll only have to do it once!
+
+## Clone the repository of this practical session
+
+Open a terminal and `cd` to the folder in which you want to place the repository
+
+`git clone xxxx`
+
+## Set up VS code extensions
+
+One key strength of VS Code is the huge set of extensions it offers to make your life easier.
+Amongst them, we will use the following:
+- Python
+- Rainbow CSV
+- Jupyter
+- Data Wrangler
+Install them (File -> Extensions -> Search)
+
+## Set up the Python virtual environment
+
+We will create a virtual environment using the [miniforge version of conda](https://github.com/conda-forge/miniforge).
+- Open VScode and open the folder corresponding to the cloned Github repository
+- Open a CMD terminal
+- Create the environment: `conda create -n neurograd python=3.11`
+- Activate the environement: `conda activate neurograd`
+- Install the core dependencies: `pip install -r requirements.txt`
+- This last step may take a few minutes
+
+## Fix the notebooks
+
+The notebooks A and B used to:
+- import RLWM data acquired online before this summer school.
+- analyze this data
+
+Open the notebooks in VScode, click on "Select kernel" (top right) and select the neurograd kernel. 
+Then you will execute the notebooks cell-by-cell. Some cells are incomplete and need to be filled/fixed.
+Depending on your proficiency and confidence with Python, you can choose an easier version of this practical (more things to fill/fix) by switching the repository branch you are using:
+`git checkout -b easier`
+
+::: {.callout-note}
+The data is already provided in the folder `.\prolific_data`.
+:::
+
+## Panda operators of interest for A_import_csv_data  
+
+::: {.incremental}
+- `.groupby`: operation that allows to average a dataframe as a function of specific variables [doc](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html)
+- `pd.concat`: combine two or more dataframe horizontally or vertically [doc](https://pandas.pydata.org/docs/reference/api/pandas.concat.html)
+- `.merge`: combine two dataframes by specifying how they should be aligned [doc](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html)
+- `.drop`: operation that allows to remove columns from a data frame
+- `.reset_index`: operation that reinitialize the index column of the data frame after removing rows (i.e., filtering)
+:::
+
+
+## Seaborn operators of interest for B_import_csv_data        
+
+Seaborn documentation is excellent. You can access it [here](https://seaborn.pydata.org/)
+
+::: {.incremental}
+- `.lineplot`: central tendency line(s) with shaded areas for uncertainty
+- `.pointplot`: central tendency points & line(s) with error bars for uncertainty
+- `.barplot`: central tendency as bars
+- `.stripplot`: all points in the dataset
+- `.heatmap`: 2D data matrix where color reflects the value of each cell
+:::
+
+## Statistical operators of interest for B_analyze_data       
+
+We will run statistics with [pingouin](https://pingouin-stats.org/) for classical tests, and [statsmodels](https://www.statsmodels.org/stable/index.html/) for mixed-effect models. 
+We may also use low-level functions offered by [scipy.stats](https://docs.scipy.org/doc/scipy/reference/stats.html)
+In some cases, we can use the built-in methods of Pandas (for example, .corr())
+
+::: {.incremental}
+- `pg.rm_anova`: pingouin repeated-measures ANOVA
+- `smf.mixedlm`: statsmodels mixed-effect linear models
+- `scipy.stats.shapiro`: scipy.stats test normality assumption
+- `.corr()`: pandas method to compute the pair-wise correlation matrix between columns of a dataframe
+:::
+
+## When you finish B_analyze_data     
+
+If you are done with B_analyze_data, you can return to Practical 1 and try to create your own Render server!
